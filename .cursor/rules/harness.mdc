@@ -1,0 +1,92 @@
+---
+description: How to build Harness — Phase 0 scope, architecture, UI, terminology
+alwaysApply: true
+---
+
+# Harness Project Guide
+
+Harness is an **AI-native logistics company**. Tagline: **Predictable local logistics.**
+
+**Current phase:** Phase 0 — Intelligence Gathering.
+
+**First product:** a route assessment workflow that qualifies prospects and collects structured intelligence before analysis and recommendations.
+
+## Build Only (Phase 0)
+
+- Landing pages
+- Qualification workflows
+- Structured data collection
+- File uploads
+- Recommendations
+
+## Do Not Build
+
+Unless the user explicitly requests it:
+
+- Authentication
+- Dashboards
+- Dispatch systems
+- Driver portals
+- Payments
+- CRM systems
+
+## Current Priority — Demand Before Assets
+
+Build the **guided qualification workflow** first. Understand the customer's business, routes, and pain before asking them to upload route data.
+
+Order of work:
+
+1. Landing page → start assessment
+2. Multi-step qualification (business context, operations, readiness)
+3. Structured data collection
+4. File uploads (only after qualification is solid)
+5. Recommendations / analysis output
+
+## Stack
+
+- Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4
+- `src/app/` for routes; `@/*` import alias
+- Read `node_modules/next/dist/docs/` before using Next.js APIs — this version has breaking changes
+
+## How to Work
+
+- **Build incrementally.** Make the smallest possible change that completes the task.
+- **Explain which files will be modified** before editing them.
+- Each change should leave the app runnable via `npm run dev`.
+- Flat, readable structure. No premature abstractions, DB, or backend until needed.
+- Server components by default; `"use client"` only for interactivity.
+- Extend the assessment by adding to a typed `QUESTIONS` array + `AssessmentAnswers` state — not new frameworks.
+
+## Terminology
+
+Never refer to features as **chatbots**.
+
+Prefer:
+
+- assessment
+- workflow
+- recommendations
+- analysis
+
+## Qualification Principles
+
+The workflow exists to **learn about the business**, not to pigeonhole prospects.
+
+- Prefer **broad categories** over narrow industry segments.
+- Always offer **Other** with a free-text field when choices might not fit.
+- Questions should reveal business type, scale, route/delivery pain, data readiness, and urgency — not sell features.
+- Copy should feel consultative and low-friction.
+- Validate before Next: required fields filled; if Other is selected, free text must be non-empty.
+
+## Design
+
+Clean, professional, infrastructure-like. Lots of whitespace.
+
+- White background (`bg-white`), centered content, generous padding
+- Palette: `neutral-900` text, `neutral-600`/`500` secondary, `neutral-200` borders
+- Solid buttons — `rounded-md bg-neutral-900` primary, bordered secondary
+- No gradients, glow, or startup gimmicks
+- Geist sans, `font-semibold tracking-tight` headings
+- Workflow layout: top progress bar, one question at a time, Back/Next footer, `max-w-xl` width
+
+Reuse patterns from `src/app/page.tsx` and `src/app/assessment/page.tsx` before inventing new styles.
